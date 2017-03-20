@@ -20,7 +20,7 @@ Action points (after Susanne and Piotr's telco):
 
 * the class will also contain `@lemma` and `@lemmaRef`, and their declarations inside the spec for `<w>` will be replaced by the statement of the inclusion in `att.linguistic`.
 
-* we will also address the choice between the default arguments such as `@ana`, `@corresp` and `@type`; in essence, we don't want to hijack them for the linguistic purpose, because (1) then we remove them from the pool of general use, (2) we would thus be opening the way to ad-hoc applications, while our goal is to provide a structured and well-documented proposal for these additional information containers, and (3) `@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a __processing-friendly__ self-contained system, with no need of pulling information from any outside sources.
+* we will also address the choice between the default arguments such as `@ana`, `@corresp` and `@type`; in essence, we don't want to hijack them for the linguistic purpose, because (1) then we remove them from the pool of general use, (2) we would thus be opening the way to ad-hoc applications, while our goal is to provide a structured and well-documented proposal for these additional information containers which represent basic and frequent features of linguistic analysis, and (3) `@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a __processing-friendly__ self-contained system, with no need of pulling information from any outside sources.
 
 * `@pos`, `@feats` and `@reg` will be `teidata.text`, while `@join` will have a closed list of options (right, left, both)
 
