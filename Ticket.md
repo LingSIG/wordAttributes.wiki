@@ -1,3 +1,7 @@
+The text below will be posted as an Issue (a feature request) to the TEI tracker.
+
 The topic of the perceived inadequacy of the vanilla TEI recommendations (including the "Corpus" extension available from Roma) for building technologically effective (rather than merely theoretically "nice") linguistic resources has stirred some of the TEI community for years, essentially ever since the massively successful fork of the early TEI called CES (Corpus Encoding Standard). CES and its variants have dominated the scene of light-weight language resources for years, gathering a large group of followers and producing an immense (for that time) amount of linguistic encoding.
 
 Today, the TEI has a chance to take back a large part of the language resource market and to present an attractive offer not only to linguists as such, but also to philologists and text technologists who appreciate the added value that comes from enriching the existing markup with linguistic information. Efforts targeting lexical resources as well as structurally robust linguistic annotation are being carried out elsewhere. In this ticket, we concentrate on the minimal extensions to the attribute repertoire of `<w>` aiming at a compromise between the needs of modern-day language technology and the tendency to keep extensions to the mainstream TEI in check.
+
+We will suggest an attribute class that `<w>` can be added to in order to facilitate the addition of linguistic information. In this way, this proposal will address both the future uses as well as the existing resources.
