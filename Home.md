@@ -1,6 +1,8 @@
 # TL;DR
 Work space to prepare a strong proposal for (modestly) extending the set of linguistic attributes to `<w>`.
 
+Peruse the [[Ticket]].
+
 # Introduction
 This is a repository of documents and encoding snippets, a basis for a feature requests that are going to be submitted to the TEI Technical Council concerning new attributes of the element `<w>` to be used in contexts where "lightweight markup" has to suffice as the annotation layer in corpora and such. 
 
