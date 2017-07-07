@@ -1,9 +1,11 @@
-Quick links:
+### Quick links:
 1. [diff of the pull request](https://github.com/LingSIG/TEI/pull/2/files)
 1. (static!) [text of the relevant chapter](https://lingsig.github.io/wordAttributes/html/AI.html#AILC)
 1. (static!) [documentation of att.linguistic](https://lingsig.github.io/wordAttributes/html/ref-att.linguistic.html)
 
+### Ticket
 The text below will be posted as an Issue (a feature request) to the TEI tracker.
+**A rewrite is needed here.**
 
 The topic of the perceived inadequacy of the vanilla TEI recommendations (including the "Corpus" extension available from Roma) for building technologically effective (rather than merely theoretically "nice") linguistic resources has stirred some of the TEI community for years, essentially ever since the massively successful fork of the early TEI called CES (Corpus Encoding Standard). CES and its variants have dominated the scene of light-weight language resources for years, gathering a large group of followers and producing an immense (for that time) amount of linguistic encoding.
 
