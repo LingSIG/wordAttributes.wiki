@@ -16,6 +16,15 @@ Efforts targeting the enhancement of TEI markup for lexical resources as well as
 
 We will suggest an attribute class that `<w>` can be added to in order to facilitate the addition of linguistic information. In this way, this proposal will address both the future uses as well as the existing resources.
 
+### Alternatives to additional attributes
+It might be suggested that the existing attributes `@ana`, `@corresp` and `@type` can be used for the purpose of providing lightweight linguistic markup. This section argues against that suggestion on several grounds.
+
+Especially in literary resources that thanks to our proposal may easily be enriched with linguistic markup, the three attributes above, in any combination, may have already been put to work for the purposes of literary analysis, prosopography, etc. In such cases, the devil-advocate suggestion would be "use those of them that happen to be available and squeeze linguistic analysis into them". This is by all means a valid last-resort strategy, but the present proposal aims at creating well-defined and user-friendly (thus easily processable) information containers that enhance the attractiveness of the TEI for the purpose of linguistic markup rather than enhancing the feeling that "anything goes". Reserving some of these attributes for our purposes (aside from being impossible for reasons mentioned below, but let us assume that nevertheless, for the sake of argument) would mean (a) removing them from the general pool of attributes available for non-linguistic uses and (b) cutting off some of the legacy literary resources that already use those attributes.
+
+Furthermore, delegating linguistic markup to these arguments means opening the way to ad-hoc applications, while our goal, to repeat, is to provide a structured and well-documented proposal for information containers which represent basic and frequent features of linguistic analysis.
+
+Finally, `@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a _processing-friendly_ and _self-contained_ system, with no need of pulling information from any outside sources.
+
 --------------
 Action points remaining from the list constructed during Susanne and Piotr's telco:
 * we will use Martin's and Susanne's data for the initial illustration of the proposal; once it is there, we will count on the community to supply more examples, also those with `@feats`
@@ -24,7 +33,7 @@ Action points remaining from the list constructed during Susanne and Piotr's tel
 
 * we drop `@head`, because once you have that, you also need to have an information container for the label,and that pulls us too far into graph encoding and negatively affects the chances of this ticket to get accepted
 
-* we will also address the choice between the default arguments such as `@ana`, `@corresp` and `@type`; in essence, we don't want to hijack them for the linguistic purpose, because (1) then we remove them from the pool of general use, (2) we would thus be opening the way to ad-hoc applications, while our goal is to provide a structured and well-documented proposal for information containers which represent basic and frequent features of linguistic analysis, and (3) `@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a _processing-friendly_ self-contained system, with no need of pulling information from any outside sources.
+
 
 * `@pos`, `@feats` and `@reg` will be `teidata.text`, while `@join` will have a closed list of options (right, left, both)
 
