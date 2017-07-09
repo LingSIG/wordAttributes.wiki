@@ -89,6 +89,29 @@ Furthermore, delegating linguistic markup to these arguments means opening the w
 
 Finally, `@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a _processing-friendly_ and _self-contained_ system, with no need of pulling information from any outside sources.
 
+Consider an example from [section 17.4](http://www.tei-c.org/release/doc/tei-p5-doc/en/html/AI.html#AILA) (v. 3.1.0, generated on 2016-12-15):
+
+```xml
+<s>
+ <w ana="#AT0">The </w>
+ <w ana="#NN1">victim</w>
+ <w ana="#POS">'s</w>
+ <w ana="#NN2">friends </w>
+ <w ana="#VVD">told </w>
+ <w ana="#NN2">police </w>
+ <w ana="#CJT">that </w>
+ <w ana="#NP0">Kruger </w>
+ <w ana="#VVD">drove </w>
+ <w ana="#PRP">into </w>
+ <w ana="#AT0">the </w>
+ <w ana="#NN1">quarry </w>
+ <w ana="#CJC">and </w>
+ <w ana="#AV0">never </w>
+ <w ana="#VVD">surfaced</w>
+</s>
+```
+Aside from the absolutely non-linguistic practice of random inclusion of the following whitespace inside `<w>`, which betrays the made-up status of this example, let us focus on the use of `@ana` here. First of all: "good job!" to whoever tried to make the current Guidelines work for linguistic analysis in a quasi-inline, attribute-based (lightweight) arrangement. We salute the anonymous author, who will probably be relieved seeing the present proposal.
+
 ### potential strategies
 (redo:) * collecting these information containers into a single attribute class will make it easy to extend the existing (e.g. literary) resources which use both `<w>` and `<pc>`, because most of the properties discussed here are applied to punctuation marks by linguistic annotation tools (a fullstop has a lemma and a pos, and taggers standardly use a "-" or equivalent for their `@feats`).
 
