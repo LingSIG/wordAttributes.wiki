@@ -80,7 +80,36 @@ The `@reg` attribute is argued for is a [[note by Susanne Haaf|regAttribute]].
 The key issue to bear in mind is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box.
 
 #### join
-There's anexample in the AI chapter. Use an inline version of it, contrast that with the sequential version and show that the latter needs `@join` or else information is lost irretrievably.
+Consider a version of an example used in Chapter 17: "Did you make it up?" (unline the Guidelines, we retain the punctuation).
+```xml
+<s><w>What</w> <w>did</w> <w>you</w> <w xml:id="mk01">make</w> <w xml:id="up01">up</w><pc>?</pc></s>
+```
+Now contrast this with the version actually provided there (we add the `<pc>` for completeness, but the argument would hold for `<w>` as well, in compounds written together, but commonly analysed as composed of separate tokens).
+```xml
+<s>
+ <w>What</w>
+ <w>did</w>
+ <w>you</w>
+ <w>make</w>
+ <w>up</w>
+ <pc>?</pc>
+</s>
+```
+The first, inline example provides more information than the second -- it uses additional typographical markup, namely whitespace. The second, sequential example only lists the tokens in the order found in the sentence, but loses the information on the lack (or the presence) of whitespace (note also that in some cases, we want to render the original text _as it was written_ rather than as it should be written, with proper management of whitespace -- this is to eliminate speculation on the default use of punctuation characters, because that is completely orthogonal to the issue at hand; or think about compounds sometimes spelt with an intervening whitespace, and sometimes without -- the information is lost during the mapping from inline into sequential representation).
+
+In order to preserve this kind of information, we adopt the `@join` attribute from ISO MAF (Morphological Annotation Framework, ISO 24611:2012), with the values: 'left', 'right', and 'both'. With this attribute, our sequential example would be rendered as follows:
+```xml
+<s>
+ <w>What</w>
+ <w>did</w>
+ <w>you</w>
+ <w>make</w>
+ <w join="right">up</w>
+ <pc join="left">?</pc>
+</s>
+```
+
+Two issues arise: (1) do we suggest that `<pc>` should also be a member of the proposed class? Please see the section on potential strategies at the end of the ticket. (2) Is it not redundant to mark the absence of whitespace on two elements? Answer: from the top-down, global perspective, it is. From the bottom-up, "streamable" perspective, it is not redundant, and it is the latter perspective that we assume overall: we want to make the TEI more attractive for the linguistic enrichment of massive amounts of text that are submitted to rapid processing in a streaming fashion.
 
 ### Existing alternatives to the proposed attributes
 It might be suggested that the existing attributes `@ana`, `@corresp` and `@type` can be used for the purpose of providing lightweight linguistic markup. This section argues against that suggestion on several grounds.
