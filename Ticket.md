@@ -51,21 +51,21 @@ Above, `<lex>` lists output of the morphological analyser, whereas `<disamb>` en
            </f>
            <f name="msd">
             <vAlt>
-             <symbol value="pl:nom:m2:pos" xml:id="morph_p-7.208-seg_0-msd"/>
-             <symbol value="pl:nom:m3:pos" xml:id="morph_p-7.208-seg_1-msd"/>
-             <symbol value="pl:nom:f:pos" xml:id="morph_p-7.208-seg_2-msd"/>
-             <symbol value="sg:nom:n:pos" xml:id="morph_p-7.208-seg_3-msd"/>
-             <symbol value="pl:nom:n:pos" xml:id="morph_p-7.208-seg_4-msd"/>
-             <symbol value="pl:acc:m2:pos" xml:id="morph_p-7.208-seg_5-msd"/>
-             <symbol value="pl:acc:m3:pos" xml:id="morph_p-7.208-seg_6-msd"/>
-             <symbol value="pl:acc:f:pos" xml:id="morph_p-7.208-seg_7-msd"/>
-             <symbol value="sg:acc:n:pos" xml:id="morph_p-7.208-seg_8-msd"/>
-             <symbol value="pl:acc:n:pos" xml:id="morph_p-7.208-seg_9-msd"/>
-             <symbol value="pl:voc:m2:pos" xml:id="morph_p-7.208-seg_10-msd"/>
-             <symbol value="pl:voc:m3:pos" xml:id="morph_p-7.208-seg_11-msd"/>
-             <symbol value="pl:voc:f:pos" xml:id="morph_p-7.208-seg_12-msd"/>
-             <symbol value="sg:voc:n:pos" xml:id="morph_p-7.208-seg_13-msd"/>
-             <symbol value="pl:voc:n:pos" xml:id="morph_p-7.208-seg_14-msd"/>
+             <symbol value="pl:nom:m2:pos"/>
+             <symbol value="pl:nom:m3:pos"/>
+             <symbol value="pl:nom:f:pos"/>
+             <symbol value="sg:nom:n:pos"/>
+             <symbol value="pl:nom:n:pos"/>
+             <symbol value="pl:acc:m2:pos"/>
+             <symbol value="pl:acc:m3:pos"/>
+             <symbol value="pl:acc:f:pos"/>
+             <symbol value="sg:acc:n:pos"/>
+             <symbol value="pl:acc:n:pos"/>
+             <symbol value="pl:voc:m2:pos"/>
+             <symbol value="pl:voc:m3:pos"/>
+             <symbol value="pl:voc:f:pos"/>
+             <symbol value="sg:voc:n:pos"/>
+             <symbol value="pl:voc:n:pos"/>
             </vAlt>
            </f>
           </fs>
