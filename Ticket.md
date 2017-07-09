@@ -18,12 +18,65 @@ Efforts targeting the enhancement of TEI markup for lexical resources as well as
 ### Description of the proposed additions
 We propose an attribute class that `<w>` by default should, and other token-level elements can, be added to in order to facilitate the addition of linguistic information. In this way, this proposal addresses both the future uses (extending the TEI offer towards corpus linguists) as well as the existing resources (enriching the existing markup with basic linguistic annotation).
 
-The proposed class, att.linguistic, contains first of all two linguistic attributes originally defined inside `<w>`, namely @lemma and @lemmaRef. In addition to these, we suggest the following: 
+The proposed class, att.linguistic, contains first of all two linguistic attributes originally defined inside `<w>`, namely @lemma and @lemmaRef. In addition to these, we suggest to add the following: 
 
 * `@pos` (for part-of-speech)
 * `@msd` (for morphosyntactic description)
 * `@reg` (for the normalized form in e.g. historical corpora)
 * `@join` to signal the absence of whitespace next to the element -- this is meant for all non-mixed-content contexts where the whitespace information is not conveyed by the actual presence of whitespace characters
+
+#### pos and msd
+POS stands for part-of-speech and is a container for a symbol that classifies the given "word" (or token, or segment -- when we prefer to abstract away from possible definitions of wordhood or don't want to make an element-based distinction between word and sub-word or multi-part entities) in opposition to other elements in the POS space, according to predefined criteria (typically a mixture of lexical, syntactic and semantic ones). 
+
+Most POS have sets of morphological or morphosyntactic categories associated with them. Information on the particular values of those categories constitutes morphosyntactic description and `@msd` is the place for it. To be sure: some extended POS tagsets incorporate morphosyntactic description directly, but that is not an option for all languages. Tens of projects have followed the CES guidelines which distinguish between the two. See [the original CES documentation (only mildly helpful)](https://www.cs.vassar.edu/CES/CES1-4.5.html#ToCmsd) and a [fragment of T. Erjavec's tutorial on morphosyntactic tagging](http://nl.ijs.si/ME/Vault/CD/docs/mte-d23f/node5.html) for the Multext-East project (using CES at that time, note that 'ctag' was CES's name for 'pos'):
+
+```xml
+  <tok type=WORD>
+      <orth>glass</orth>
+      <disamb><base>glass</base><msd>Afp</msd><ctag>ADJE</ctag></disamb>
+      <lex><base>glass</base><msd>Afp</msd><ctag>ADJE</ctag></lex>
+      <lex><base>glass</base><msd>Ncns</msd><ctag>NN</ctag></lex>
+     </tok>
+     <tok type=WORD>
+      <orth>doors</orth>
+      <disamb><base>door</base><msd>Ncnp</msd><ctag>NNS</ctag></disamb>
+      <lex><base>door</base><msd>Ncnp</msd><ctag>NNS</ctag></lex>
+     </tok>
+```
+Above, `<lex>` lists output of the morphological analyser, whereas `<disamb>` encloses a disambiguated sequence. This is still mild, now compare a case from the [National Corpus of Polish](http://nlp.ipipan.waw.pl/TEI4NKJP/) (file `ann_morphosyntax.xml`, warning: HUGE), a set of potential interpretations of the adjectival form 'kategoryczne':
+
+```xml
+       <f name="interps">
+          <fs type="lex" xml:id="morph_p-7.208-seg_0-lex">
+           <f name="base">
+            <string>kategoryczny</string>
+           </f>
+           <f name="ctag">
+            <symbol value="adj"/>
+           </f>
+           <f name="msd">
+            <vAlt>
+             <symbol value="pl:nom:m2:pos" xml:id="morph_p-7.208-seg_0-msd"/>
+             <symbol value="pl:nom:m3:pos" xml:id="morph_p-7.208-seg_1-msd"/>
+             <symbol value="pl:nom:f:pos" xml:id="morph_p-7.208-seg_2-msd"/>
+             <symbol value="sg:nom:n:pos" xml:id="morph_p-7.208-seg_3-msd"/>
+             <symbol value="pl:nom:n:pos" xml:id="morph_p-7.208-seg_4-msd"/>
+             <symbol value="pl:acc:m2:pos" xml:id="morph_p-7.208-seg_5-msd"/>
+             <symbol value="pl:acc:m3:pos" xml:id="morph_p-7.208-seg_6-msd"/>
+             <symbol value="pl:acc:f:pos" xml:id="morph_p-7.208-seg_7-msd"/>
+             <symbol value="sg:acc:n:pos" xml:id="morph_p-7.208-seg_8-msd"/>
+             <symbol value="pl:acc:n:pos" xml:id="morph_p-7.208-seg_9-msd"/>
+             <symbol value="pl:voc:m2:pos" xml:id="morph_p-7.208-seg_10-msd"/>
+             <symbol value="pl:voc:m3:pos" xml:id="morph_p-7.208-seg_11-msd"/>
+             <symbol value="pl:voc:f:pos" xml:id="morph_p-7.208-seg_12-msd"/>
+             <symbol value="sg:voc:n:pos" xml:id="morph_p-7.208-seg_13-msd"/>
+             <symbol value="pl:voc:n:pos" xml:id="morph_p-7.208-seg_14-msd"/>
+            </vAlt>
+           </f>
+          </fs>
+        </f>
+```
+
 
 ### Existing alternatives to the proposed attributes
 It might be suggested that the existing attributes `@ana`, `@corresp` and `@type` can be used for the purpose of providing lightweight linguistic markup. This section argues against that suggestion on several grounds.
