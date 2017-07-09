@@ -37,11 +37,6 @@ Most POS have sets of morphological or morphosyntactic categories associated wit
       <lex><base>glass</base><msd>Afp</msd><ctag>ADJE</ctag></lex>
       <lex><base>glass</base><msd>Ncns</msd><ctag>NN</ctag></lex>
      </tok>
-     <tok type=WORD>
-      <orth>doors</orth>
-      <disamb><base>door</base><msd>Ncnp</msd><ctag>NNS</ctag></disamb>
-      <lex><base>door</base><msd>Ncnp</msd><ctag>NNS</ctag></lex>
-     </tok>
 ```
 Above, `<lex>` lists output of the morphological analyser, whereas `<disamb>` encloses a disambiguated sequence. This is still mild, now compare a case from the [National Corpus of Polish](http://nlp.ipipan.waw.pl/TEI4NKJP/) (file `ann_morphosyntax.xml`, warning: HUGE), a set of potential interpretations of the adjectival form 'kategoryczne':
 
@@ -76,6 +71,13 @@ Above, `<lex>` lists output of the morphological analyser, whereas `<disamb>` en
           </fs>
         </f>
 ```
+Among current approaches to linguistic encoding, Universal Dependencies distinguish strictly between [POS](http://universaldependencies.org/u/pos/all.html) and morphosyntactic [features](http://universaldependencies.org/u/feat/all.html).
+
+#### reg
+The `@reg` attribute is argued for is a [[note by Susanne Haaf|regAttribute]].
+The key issue to bear in mind is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box.
+
+#### join
 
 
 ### Existing alternatives to the proposed attributes
@@ -87,16 +89,12 @@ Furthermore, delegating linguistic markup to these arguments means opening the w
 
 Finally, `@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a _processing-friendly_ and _self-contained_ system, with no need of pulling information from any outside sources.
 
+### potential strategies
+(redo:) * collecting these information containers into a single attribute class will make it easy to extend the existing (e.g. literary) resources which use both `<w>` and `<pc>`, because most of the properties discussed here are applied to punctuation marks by linguistic annotation tools (a fullstop has a lemma and a pos, and taggers standardly use a "-" or equivalent for their `@feats`).
+
+### data types?
+
 --------------
 Action points remaining from the list constructed during Susanne and Piotr's telco:
 * we will use Martin's and Susanne's data for the initial illustration of the proposal; once it is there, we will count on the community to supply more examples, also those with `@feats`
 
-* Susanne has a real-life argument for why it would be a blessing to be able to use `@reg` as an attribute instead of deploying the complex element-level choice/reg machinery
-
-* we drop `@head`, because once you have that, you also need to have an information container for the label,and that pulls us too far into graph encoding and negatively affects the chances of this ticket to get accepted
-
-
-
-* `@pos`, `@feats` and `@reg` will be `teidata.text`, while `@join` will have a closed list of options (right, left, both)
-
-* collecting these information containers into a single attribute class will make it easy to extend the existing (e.g. literary) resources which use both `<w>` and `<pc>`, because most of the properties discussed here are applied to punctuation marks by linguistic annotation tools (a fullstop has a lemma and a pos, and taggers standardly use a "-" or equivalent for their `@feats`).
