@@ -78,7 +78,7 @@ The `@reg` attribute is argued for is a [[note by Susanne Haaf|regAttribute]].
 The key issue to bear in mind is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box.
 
 #### join
-
+There's anexample in the AI chapter. Use an inline version of it, contrast that with the sequential version and show that the latter needs `@join` or else information is lost irretrievably.
 
 ### Existing alternatives to the proposed attributes
 It might be suggested that the existing attributes `@ana`, `@corresp` and `@type` can be used for the purpose of providing lightweight linguistic markup. This section argues against that suggestion on several grounds.
@@ -93,6 +93,7 @@ Finally, `@ana` and `@corresp` are pointer-based, and a large part of our motiva
 (redo:) * collecting these information containers into a single attribute class will make it easy to extend the existing (e.g. literary) resources which use both `<w>` and `<pc>`, because most of the properties discussed here are applied to punctuation marks by linguistic annotation tools (a fullstop has a lemma and a pos, and taggers standardly use a "-" or equivalent for their `@feats`).
 
 ### data types?
+(probably no need to talk about data types, they are defined in the pull request)
 
 --------------
 Action points remaining from the list constructed during Susanne and Piotr's telco:
