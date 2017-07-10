@@ -156,13 +156,13 @@ A potential issue may be caused by the existing attribute of `<pc>`, namely `@[p
 The fragment below comes from "[His Majesties declaration: to all his loving subjects, of the causes which moved him to dissolve the last Parliament. Published by His Majesties speciall command](https://github.com/martinmueller39/English-Civil-War/blob/master/A22/A22757.xml)", part of TCP Phase I, 1640-1660 texts, published on GitHub by Martin Mueller in the English-Civil-War repository, with some enhancement in the form of the `@join` attribute:
 ```xml
 <p xml:id="A22757e-50">
-          <w lemma="publish" pos="j_vn" reg="Published" xml:id="A22757-001-b-0230">Published</w>
-          <w lemma="by" pos="acp-p" reg="by" xml:id="A22757-001-b-0240">by</w>
-          <w lemma="his" pos="po" reg="his" xml:id="A22757-001-b-0250">His</w>
-          <w lemma="majesty" pos="n1g" reg="majesty's" xml:id="A22757-001-b-0260">Majesties</w>
-          <w lemma="special" pos="j" reg="special" xml:id="A22757-001-b-0270">speciall</w>
-          <w lemma="command" pos="n1" reg="command" xml:id="A22757-001-b-0280" join="right">command</w>
-          <pc unit="sentence" xml:id="A22757-001-b-0290">.</pc>
+  <w lemma="publish" pos="j_vn" reg="Published" xml:id="A22757-001-b-0230">Published</w>
+  <w lemma="by" pos="acp-p" reg="by" xml:id="A22757-001-b-0240">by</w>
+  <w lemma="his" pos="po" reg="his" xml:id="A22757-001-b-0250">His</w>
+  <w lemma="majesty" pos="n1g" reg="majesty's" xml:id="A22757-001-b-0260">Majesties</w>
+  <w lemma="special" pos="j" reg="special" xml:id="A22757-001-b-0270">speciall</w>
+  <w lemma="command" pos="n1" reg="command" xml:id="A22757-001-b-0280" join="right">command</w>
+  <pc unit="sentence" xml:id="A22757-001-b-0290">.</pc>
 </p>
 ```
 
