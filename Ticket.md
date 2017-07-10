@@ -9,7 +9,7 @@ The text below will be posted as an Issue (a feature request) to the TEI tracker
 
 ### Context and motivation
 
-The topic of the perceived inadequacy of the vanilla TEI recommendations (including the "Corpus" extension available from Roma) for building technologically effective (rather than merely theoretically "nice") linguistic resources has stirred some of the TEI community for years, essentially ever since the massively successful fork of the early TEI called CES (Corpus Encoding Standard). (X)CES and its variants have dominated the scene of light-weight language resources for years, gathering a large group of followers and producing an immense (for that time) amount of linguistic encoding.
+The topic of the perceived inadequacy of the vanilla TEI recommendations (including the "Corpus" extension available from Roma) for building technologically effective, rather than merely theoretically "nice", linguistic resources has stirred some of the TEI community for years, essentially ever since the massively successful fork of the early TEI called CES (Corpus Encoding Standard). (X)CES and its variants have dominated the scene of light-weight language resources for years, gathering a large group of followers and producing an immense (for that time) amount of linguistic encoding.
 
 Today, the TEI has a chance to take back a large part of the language resource market and to present an attractive offer not only to linguists as such, but also to philologists and text technologists who appreciate the added value that comes from enriching the existing structural markup with linguistic information. Especially in resources that already use the `<w>` element, enrichment with part-of-speech information in addition to lemma identification drastically expands search the search options, sorting of the results or investigating author-specific traits. Being able to provide local information on regularized forms affects search and display and makes the system far more user-friendly and useful.
 
@@ -76,7 +76,7 @@ The first option denotes a bundle of features "plural+nominative+animate masculi
 Among current approaches to linguistic encoding, Universal Dependencies distinguish strictly between [POS](http://universaldependencies.org/u/pos/all.html) and morphosyntactic [features](http://universaldependencies.org/u/feat/all.html).
 
 #### reg
-The `@reg` attribute is argued for is a [[note by Susanne Haaf|regAttribute]].
+The `@reg` attribute is argued for in a separate [[note by Susanne Haaf|regAttribute]].
 The key issue to bear in mind is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box.
 
 #### join
