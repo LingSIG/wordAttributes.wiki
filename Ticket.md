@@ -143,7 +143,7 @@ Consider an example from [section 17.4](http://www.tei-c.org/release/doc/tei-p5-
 ```
 Aside from the absolutely non-linguistic practice of random inclusion of the following whitespace inside `<w>`, which betrays the made-up status of this example, let us focus on the use of `@ana` here. First of all: "good job!" to whoever tried to make the current Guidelines work for linguistic analysis in a quasi-inline, attribute-based (lightweight) arrangement. We salute the anonymous author, who will probably be relieved seeing the present proposal. Despite the very broad semantics of `@ana` and the fact that it contains pointers, this markup _could_ be made to work for the indicated purpose, in a project that would clearly narrow the semantics (as we can see in ch. 17, `@ana` is used for many purposes, including various kinds of literary analysis) and that would adjust its analysis tools not to resolve the links but rather to pre-parse them by cutting off the leading '#' and treat the rest as atomic values. But this shows exactly how and where our suggestion is superior: first of all, the above scenario works only for corpora that have been designed for (sparse) linguistic markup from the beginning: the attribute `@ana` is not used for literary analysis there, and processing/analysis tools must be sensitive to the internal make-up of its value. This alone excludes legacy literary corpora and off-the-shelf linguistic tools. Next, imagine POS and MSD packed into a single `@ana` attribute, probably as a sequence of two URLs (and we put aside the fact that attaching semantics to a position in a chain of URLs inside a single attribute value smells of malpractice): the Polish example of multiple values of `@msd` is by no means an extreme one -- the number of combinations is literally in the order of hundreds. Do we expect that all these URLs are resolvable somewhere in the corpus header? And if we do not assume that, but rather treat the leading '#' as a necessity imposed by the datatype of the attribute, it means that in practice we're saying, "well, if you want to encode your corpus in the TEI, we have this kludge here prepared for you, you just need to pretend that these URLs aren't URLs...". Note also that we can only offer this kludge to freshly built corpora that haven't used `@ana` for any other purpose -- but why build a fresh corpus upon kludges?
 
-### potential strategies
+### Potential deployment strategies
 This section sketches a minimal approach, and we expect and hope that the Council would advise on the ultimate scope of the additions.
 
 Minimally, we expect that the only impact visible in the schema will be four new attributes usable for the `<w>` element. Because these attributes are (together with `@lemma` and `lemmaRef`) gathered into a separate class, however, they will be available to ODD editors for inclusion into other elements. So, for example, people who plan to base their tokenization on the `<seg>` element, will be able to add it to `att.linguistic`. Those who would rather stay with `<w>` may choose to add `<pc>` there (most if not all POS tagsets provide one or several POS symbols for punctuation marks, and the common value of MSD is "--").
@@ -152,8 +152,17 @@ This is not to say that we have something against adding `<pc>` and `<seg>` to t
 
 A potential issue may be caused by the existing attribute of `<pc>`, namely `@[pre](http://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-pc.html)`. It's range of values is a strict subset of that offered by `@join`. We can imagine several strategies here, partially dependent on the Council's decision on whether to adopt the minimalist suggestion above, or whether to go a step further. If the Council decides to add `<pc>` to `att.linguistic` together with `<w>`, then the best way out would be a deprecation path for `@pre`. Otherwise, the solution to the redundancy of `@pre` and `@join` would have to be handled at the moment when the ODD designer adds `<pc>` to the class, and that would probably depend on whether the corpus in question has already made use of `@pre` or not.
 
-
---------------
-Action points remaining from the list constructed during Susanne and Piotr's telco:
-* we will use Martin's and Susanne's data for the initial illustration of the proposal; once it is there, we will count on the community to supply more examples, also those with `@feats`
+### Illustration
+The fragment below comes from "[His Majesties declaration: to all his loving subjects, of the causes which moved him to dissolve the last Parliament. Published by His Majesties speciall command](https://github.com/martinmueller39/English-Civil-War/blob/master/A22/A22757.xml)", part of TCP Phase I, 1640-1660 texts, published on GitHub by Martin Mueller in the English-Civil-War repository, with some enhancement in the form of the `@join` attribute:
+```xml
+<p xml:id="A22757e-50">
+          <w lemma="publish" pos="j_vn" reg="Published" xml:id="A22757-001-b-0230">Published</w>
+          <w lemma="by" pos="acp-p" reg="by" xml:id="A22757-001-b-0240">by</w>
+          <w lemma="his" pos="po" reg="his" xml:id="A22757-001-b-0250">His</w>
+          <w lemma="majesty" pos="n1g" reg="majesty's" xml:id="A22757-001-b-0260">Majesties</w>
+          <w lemma="special" pos="j" reg="special" xml:id="A22757-001-b-0270">speciall</w>
+          <w lemma="command" pos="n1" reg="command" xml:id="A22757-001-b-0280" join="right">command</w>
+          <pc unit="sentence" xml:id="A22757-001-b-0290">.</pc>
+</p>
+```
 
