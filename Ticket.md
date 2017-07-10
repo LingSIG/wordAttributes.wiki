@@ -166,3 +166,16 @@ The fragment below comes from "[His Majesties declaration: to all his loving sub
 </p>
 ```
 
+The next fragment comes from "[A most notable and worthy example of an vngratious sonne, who in the pride of his hart denied his owne father and how God for his offence turned his meate into loathsome toades. To the tune of Lord Darley.](https://github.com/martinmueller39/Early17thcentury/blob/master/ma-1610/mabd-A00476.xml)", part of the [EarlyPrints](https://github.com/martinmueller39/Early17thcentury) repository.
+
+```xml
+<l xml:id="mabd-e110">
+  <w lemma="to" pos="acp-cs" reg="to" xml:id="mabd-001-a-0880">to</w>
+  <w lemma="weep" pos="vvi" reg="weep" xml:id="mabd-001-a-0890">weepe</w>
+  <w lemma="and" pos="cc" reg="and" xml:id="mabd-001-a-0900">and</w>
+  <w lemma="wring" pos="vvi" reg="wring" xml:id="mabd-001-a-0910">wring</w>
+  <w lemma="their" pos="po" reg="their" xml:id="mabd-001-a-0920">their</w>
+  <w lemma="hand" pos="n2" reg="hands" join="right" xml:id="mabd-001-a-0930">handes</w>
+  <pc unit="sentence" xml:id="mabd-001-a-0940">.</pc>
+</l>
+```
