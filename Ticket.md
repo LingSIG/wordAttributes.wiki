@@ -80,7 +80,7 @@ The `@reg` attribute is argued for in a separate [[note by Susanne Haaf|regAttri
 The key issue to bear in mind is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box.
 
 #### join
-Consider a version of an example used in Chapter 17: "Did you make it up?" (unline the Guidelines, we retain the punctuation).
+Consider a version of an example used in Chapter 17: "What did you make up?" (unlike the Guidelines, we retain the punctuation).
 ```xml
 <s><w>What</w> <w>did</w> <w>you</w> <w xml:id="mk01">make</w> <w xml:id="up01">up</w><pc>?</pc></s>
 ```
