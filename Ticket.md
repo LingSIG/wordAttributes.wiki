@@ -109,7 +109,7 @@ In order to preserve this kind of information, we adopt the `@join` attribute fr
 </s>
 ```
 
-Two issues arise: (1) do we suggest that `<pc>` should also be a member of the proposed class? Please see the section on potential strategies at the end of the ticket. (2) Is it not redundant to mark the absence of whitespace on two elements? Answer: from the top-down, global perspective, it is. From the bottom-up, "streamable" perspective, it is not redundant, and it is the latter perspective that we assume overall: we want to make the TEI more attractive for the linguistic enrichment of massive amounts of text that are submitted to rapid processing in a streaming fashion.
+Two issues arise: (1) do we suggest that `<pc>` should also be a member of the proposed class? Ideally yes, because the existing literary markup uses them often and they are also the subject of linguistic analysis. Please see the section on potential strategies at the end of the ticket. (2) Is it not redundant to mark the absence of whitespace on two elements? Answer: from the top-down, global perspective, it is. From the bottom-up, "streamable" perspective, it is not redundant, and it is the latter perspective that we assume overall: we want to make the TEI more attractive for the linguistic enrichment of massive amounts of text that are submitted to rapid processing in a streaming fashion. Nothing precludes project-specific approaches to this, if the `@join` attribute is available on `<pc>` as well.
 
 ### Existing alternatives to the proposed attributes
 It might be suggested that the existing attributes `@ana`, `@corresp` and `@type` can be used for the purpose of providing lightweight linguistic markup. This section argues against that suggestion on several grounds.
