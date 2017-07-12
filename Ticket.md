@@ -182,7 +182,7 @@ The next fragment comes from "[A most notable and worthy example of an vngratiou
 </l>
 ```
 
-An example from 18th century German prose is taken from [Blumenbach, Johann Friedrich: Zwo Abhandlungen über die Nutritionskraft. St. Petersburg, 1789](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/blumenbach_nutritionskraft_1789.TEI-P5.wordAtts.xml); see also the respective page in: [Deutsches Textarchiv](http://www.deutschestextarchiv.de/blumenbach_nutritionskraft_1789>). (Note that the `@join` attribute was added to the original data here.)
+An example from 18th century German prose is taken from [Blumenbach, Johann Friedrich: Zwo Abhandlungen über die Nutritionskraft. St. Petersburg, 1789](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/blumenbach_nutritionskraft_1789.TEI-P5.wordAtts.xml); see also the respective page in: [Deutsches Textarchiv](http://www.deutschestextarchiv.de/blumenbach_nutritionskraft_1789/12). (Note that the `@join` attribute was added to the original data here.)
 
 ```xml
 <p>
