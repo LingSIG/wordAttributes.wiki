@@ -181,3 +181,41 @@ The next fragment comes from "[A most notable and worthy example of an vngratiou
   <pc unit="sentence" xml:id="mabd-001-a-0940">.</pc>
 </l>
 ```
+
+An example from 18th century German prose is taken from [Blumenbach, Johann Friedrich: Zwo Abhandlungen über die Nutritionskraft. St. Petersburg, 1789](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/blumenbach_nutritionskraft_1789.TEI-P5.wordAtts.xml); see also the respective page in: [Deutsches Textarchiv](http://www.deutschestextarchiv.de/blumenbach_nutritionskraft_1789>). (Note that the `@join` attribute was added to the original data here.)
+
+```xml
+<p>
+  <w lemma="d" pos="ART" reg="Die">Die</w>
+  <w lemma="Kürze" pos="NN" reg="Kürze">Kürze</w>
+  <w lemma="diese" pos="PDAT" reg="dieser">dieser</w>
+  <w lemma="Blatt" pos="NN" reg="Blätter">Blätter</w>
+  <w lemma="sein" pos="VAFIN" reg="ist">ist</w>
+  <w lemma="wohl" pos="ADV" reg="wohl">wohl</w>
+  <w lemma="d" pos="ART" reg="das">das</w>
+  <w lemma="gering" pos="ADJA" reg="geringste">geringste</w>
+  <pc pos="$," join="left">,</pc>
+  <w lemma="was" pos="PRELS" reg="was">was</w>
+  <w lemma="ich" pos="PPER" reg="ich">ich</w>
+  <w lemma="dabei" pos="PAV" reg="dabei">dabey</w>
+  <w lemma="zu" pos="PTKZU" reg="zu">zu</w>
+  <lb/>
+  <w lemma="entschuldigen" pos="VVINF" reg="entschuldigen">entschuldigen</w>
+  <w lemma="haben" pos="VAFIN" reg="habe">habe</w>
+  <pc unit="sentence" pos="$." join="left">.</pc>
+</p>
+```
+
+An example from 17th century German prose is the following, taken from [Friderici, Daniel: Musica Figuralis, Oder Newe Klärliche Richtige/ vnd vorstentliche vnterweisung/ Der SingeKunst. Rostock, 1619](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/friderici_musica_1619.TEI-P5.wordAtts.xml); see also the corresponding page in [Deutsches Textarchiv](http://www.deutschestextarchiv.de/friderici_musica_1619/3).
+
+```xml
+<p>
+  <hi rendition="#b">
+    <w lemma="was" pos="PWS" reg="Was">Was</w>
+    <w lemma="sein" pos="VAFIN" reg="ist">iſt</w>
+    <w lemma="d" pos="ART" reg="die">die</w>
+    <w lemma="Musik" pos="NN" reg="Musik">Muſica</w>
+    <pc unit="sentence" pos="$." join="left">?</pc>
+  </hi>
+</p>
+```
