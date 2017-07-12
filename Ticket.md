@@ -114,12 +114,12 @@ It might be suggested that the existing attributes `@ana`, `@corresp` and `@type
 #### A fixed, homogeneous set of linguistic features
 Especially in the existing literary resources, which may become subject to enrichment with linguistic markup, the three attributes above, in any combination, may have already been put to work for the purposes of literary analysis, prosopography, etc. In such cases, the devil-advocate suggestion would be "use those of them that happen to be available and squeeze linguistic analysis into them". Such an approach, however, would immediately lead to heterogeneity exactly where we need order and homogeneity: linguistic annotation would generally start with information on lemma, POS, often also morphosyntactic description and (especially for texts with non-standardized orthography) the regularized form. The set of terms used to name these features is quite well established among linguists. Giving up this homogeneity already at the start in favour of _ad hoc_ arrangements would have severe effects on the interoperability of the resulting corpora.
 
-Our goal here is to provide a structured and well-documented proposal for information containers which represent basic and frequent features of linguistic analysis, and in doing so, to increase the attractiveness of the TEI for those interested in quickly and efficiently creating resources with lightweight linguistic markup, than enhancing the feeling that "anything goes".
+Our goal here is to provide a structured and well-documented proposal for information containers which represent basic and frequent features of linguistic analysis, and in doing so, to increase the attractiveness of the TEI for those interested in quickly and efficiently creating resources with lightweight linguistic markup, rather than enhancing the feeling that "anything goes".
 
 Reserving some of the generic attributes for linguistic purposes would mean (a) removing them from the general pool of attributes available for non-linguistic uses and (b) cutting off some of the legacy literary resources that already use those attributes.
 
 #### Avoiding pointers
-Finally, `@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a _processing-friendly_ and _self-contained_ system, with no need of pulling information from any outside sources.
+`@ana` and `@corresp` are pointer-based, and a large part of our motivation is to create a _processing-friendly_ and _self-contained_ system, with no need of pulling information from any outside sources.
 
 Consider an example from [section 17.4](http://www.tei-c.org/release/doc/tei-p5-doc/en/html/AI.html#AILA) (v. 3.1.0, generated on 2016-12-15):
 
