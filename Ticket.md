@@ -95,9 +95,7 @@ Now contrast this with the version actually provided there (we add the `<pc>` fo
  <pc>?</pc>
 </s>
 ```
-The first, inline example provides more information than the second -- it uses additional typographical markup, namely whitespace. The second, sequential example only lists the tokens in the order found in the sentence, but loses the information on the lack (or the presence) of whitespace (note also that in some cases, we want to render the original text _as it was written_ rather than as it should be written, with proper management of whitespace -- this is to eliminate speculation on the default use of punctuation characters, because that is completely orthogonal to the issue at hand; or think about compounds sometimes spelt with an intervening whitespace, and sometimes without -- the information is lost during the mapping from inline into sequential representation).
-
-In order to preserve this kind of information, we adopt the `@join` attribute from ISO MAF (Morphological Annotation Framework, ISO 24611:2012), with the values: 'left', 'right', and 'both'. With this attribute, our sequential example would be rendered as follows:
+The first, inline example provides more information than the second -- it uses additional typographical markup, namely whitespace. The second, sequential example only lists the tokens in the order found in the sentence, but loses the information on the lack (or the presence) of whitespace. In order to preserve this kind of information, we adopt the `@join` attribute from ISO MAF (Morphological Annotation Framework, ISO 24611:2012), with the values: 'left', 'right', and 'both'. With this attribute, our sequential example would be rendered as follows:
 ```xml
 <s>
  <w>What</w>
