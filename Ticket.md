@@ -152,7 +152,7 @@ Summing up, aside from resigning from the proposed homogeneity of feature names 
 ### Potential deployment strategies
 Minimally, we expect that the only impact visible in the schema will be four new attributes usable for the `<w>` and `<pc>` elements. Because these attributes are (together with `@lemma` and `lemmaRef`) gathered into a separate class, however, they will be available to ODD designers for inclusion into other elements. So, for example, people who plan to base their tokenization on the `<seg>` element, will be able to add it to `att.linguistic`.
 
-This is not to say that we have something against adding `<seg>` to this class from the start -- in fact, we would be quite happy to see that happen. But a minimalistic approach sketched above is already a vast improvement on the current state of affairs and opens up a very simple path of further customization.
+This is not to say that we have something against adding `<seg>` to this class from the start -- in fact, we would be quite happy to see that happen, at least in the official customization for "Corpora" (available through Roma). But a minimalistic approach sketched above is already a vast improvement on the current state of affairs and opens up a very simple path of further customization.
 
 ### Illustration
 The fragment below comes from "[His Majesties declaration: to all his loving subjects, of the causes which moved him to dissolve the last Parliament. Published by His Majesties speciall command](https://github.com/martinmueller39/English-Civil-War/blob/master/A22/A22757.xml)", part of TCP Phase I, 1640-1660 texts, published on GitHub by Martin Mueller in the English-Civil-War repository, with some enhancement in the form of the `@join` attribute:
