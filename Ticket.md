@@ -104,7 +104,7 @@ Image 1: [`<w>` with subelements](http://www.deutschestextarchiv.de/marperger_co
 
 _Example 2: Word syllabification and hyphenation at the end of a page_
 
-In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). `<choice>` would mean extending this by repetition. The alternative is a single attribute doing the necessary work -- compare what would have to become of the example below in the `//choice/reg|orig` machinery with the following alternative in the relevant line: `<w reg="desselbigen">deſ-<lb/>`.
+In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). `<choice>` would mean extending this by repetition. The alternative is a single attribute doing the necessary work -- compare what would have to become of the example below if the `//choice/reg|orig` machinery were to be employed, with the following substitution in the second line: `<w reg="desselbigen">deſ-<lb/>`.
 
 ```xml
 <w>Flecken</w> <w>oder</w> <w>Dorff</w> 
