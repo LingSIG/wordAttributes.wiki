@@ -76,8 +76,45 @@ The first option denotes a bundle of features "plural+nominative+animate masculi
 The 'universal' (in a pragmatic sense) repertoire of morphosyntactic features can be seen in the guidelines offered by the Universal Dependencies project.
 
 #### reg
-The `@reg` attribute is argued for in a separate [[note by Susanne Haaf|regAttribute]].
-The key issue to bear in mind is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box. In historical corpora, regularization is applied to words as well as punctuation.
+We argue for the inclusion of a `@reg` attribute to mark-up regularization in corpora with non-standardized spelling (e.g. historical corpora, transcriptions of speech). Of course, there already is the subset of `//choice/reg|orig` for such cases. However, with the usage of `//choice/reg|orig` for the annotation of regularized word forms text annotation might be extended significantly since there may already be further (elaborate) annotation on token level which adds to the annotation with `<choice>`. With `<choice>` these existing annotations will then be even represented twice: once in `<reg>` and once in `<orig>`. Thus texts might be significantly extended due to such (unnecessary) repetitions. The following examples should illustrate this problem:
+
+***
+
+_Example 1: tagging of highlighting within a word (here: switch from Fraktur to Antiqua typeface):_
+
+```xml
+Wohl-<hi rendition="#aq">&#x017F;tyli&#x017F;i</hi>rende
+```
+Image 1.1: [`<w>` with subelements](http://www.deutschestextarchiv.de/marperger_correspondent_1717/655).
+
+***
+
+_Example 2: Word syllabification and hyphenation at the end of a page_
+
+In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). `<choice>` would mean even extending this by repetition. 
+
+```xml
+<w>Flecken</w> <w>oder</w> <w>Dorff</w> 
+<w>deſ-<lb/>
+  <fw place="bottom" type="catch">ſelbi-</fw>
+  <pb facs="#f0672" n="656"/>
+  <fw place="top" type="header">
+  <hi rendition="#b"><w>Von</w> <w>der</w></hi>
+  <w><hi rendition="#aq #i">Præſtan</hi><hi rendition="#b">tz</hi></w>   
+  <hi rendition="#b"><w>und</w> <w>Vortreflichkeit</w></hi>
+</fw><lb/>
+&#x017F;elbigen</w> 
+<w>Landes</w>
+```
+Image 2.1: [`<w>` at page break &#x2013; part A](http://www.deutschestextarchiv.de/marperger_correspondent_1717/671)
+
+Image 2.2: [`<w>` at page break &#x2013; part B](http://www.deutschestextarchiv.de/marperger_correspondent_1717/672)
+
+***
+
+When using `<choice>` one would always have to include the additional text parts twice in the transcription (once in `<orig>` and once in `<reg>`; and there are further tokens in the running titles as well …). Or one would have to try and find a workaround (maybe close and re-open `<choice>` and link the `<choice>`s, `<orig>`s and `<reg>`s with `@xml:id/@prev/@next` or the like).
+
+Our proposal is to offer `@reg` as well and let the users decide, whether they want to use `@reg` oder `//choice/reg`. After all, the key issue to bear in mind here is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box. In historical corpora, regularization is a very frequent matter which may be applied not only to words but also to punctuation characters.
 
 #### join
 Consider a version of an example used in Chapter 17: "What did you make up?" (unlike the Guidelines, we retain the punctuation).
