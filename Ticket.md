@@ -2,7 +2,6 @@
 1. [diff of the pull request](https://github.com/LingSIG/TEI/pull/2/files)
 1. (static!) [text of the relevant chapter](https://lingsig.github.io/wordAttributes/html/AI.html#AILC)
 1. (static!) [documentation of att.linguistic](https://lingsig.github.io/wordAttributes/html/ref-att.linguistic.html)
-1. [[Susanne's note|regAttribute]] on the motivation for introducing the option of using `@reg` in synergy with the rest of the current proposal
 
 ## Ticket
 The text below will be posted as an Issue (a feature request) to the TEI tracker.
