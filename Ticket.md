@@ -93,7 +93,7 @@ _Example 1: tagging of highlighting within a word (here: switch from Fraktur to 
 </choice>
 
 <!-- tagging with @reg -->
-<w lemma="wohlstilisierend" pos="ADJA" reg="wohlstilisierende">
+<w lemma="wohlstilisierend" pos="ADJA" reg="Wohlstilisierende">
   Wohl-<hi rendition="#aq">ſtyliſi</hi>rende
 </w>
 ```
@@ -112,10 +112,10 @@ In cases of word syllabification and hyphenation at the end of a page, comparabl
   <fw place="bottom" type="catch">ſelbi-</fw>
   <pb facs="#f0672" n="656"/>
   <fw place="top" type="header">
-  <hi rendition="#b"><w>Von</w> <w>der</w></hi>
-  <w><hi rendition="#aq #i">Præſtan</hi><hi rendition="#b">tz</hi></w>   
-  <hi rendition="#b"><w>und</w> <w>Vortreflichkeit</w></hi>
-</fw><lb/>
+    <hi rendition="#b"><w>Von</w> <w>der</w></hi>
+    <w><hi rendition="#aq #i">Præſtan</hi><hi rendition="#b">tz</hi></w>   
+    <hi rendition="#b"><w>und</w> <w>Vortreflichkeit</w></hi>
+  </fw><lb/>
 ſelbigen</w> 
 <w>Landes</w>
 ```
