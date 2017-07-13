@@ -116,7 +116,7 @@ In cases of word syllabification and hyphenation at the end of a page, comparabl
   <w><hi rendition="#aq #i">Præſtan</hi><hi rendition="#b">tz</hi></w>   
   <hi rendition="#b"><w>und</w> <w>Vortreflichkeit</w></hi>
 </fw><lb/>
-&#x017F;elbigen</w> 
+ſelbigen</w> 
 <w>Landes</w>
 ```
 Image 2.1: [`<w>` at page break &#x2013; part A](http://www.deutschestextarchiv.de/marperger_correspondent_1717/671)
