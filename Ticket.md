@@ -82,9 +82,23 @@ We argue for the inclusion of a `@reg` attribute to mark-up regularization in co
 _Example 1: tagging of highlighting within a word (here: switch from Fraktur to Antiqua typeface):_
 
 ```xml
-Wohl-<hi rendition="#aq">&#x017F;tyli&#x017F;i</hi>rende
+<!-- tagging with //choice -->
+<choice>
+  <orig>
+    <w lemma="wohlstilisierend" pos="ADJA">Wohl-<hi rendition="#aq">ſtyliſi</hi>rende</w>
+  </orig>
+  <reg>
+    <w lemma="wohlstilisierend" pos="ADJA">Wohl<hi rendition="#aq">stilisie</hi>rende</w>
+  </reg>
+</choice>
+
+<!-- tagging with @reg -->
+<w lemma="wohlstilisierend" pos="ADJA" reg="wohlstilisierende">
+  Wohl-<hi rendition="#aq">ſtyliſi</hi>rende
+</w>
 ```
-Image 1.1: [`<w>` with subelements](http://www.deutschestextarchiv.de/marperger_correspondent_1717/655).
+
+Image 1: [`<w>` with subelements](http://www.deutschestextarchiv.de/marperger_correspondent_1717/655)
 
 ***
 
