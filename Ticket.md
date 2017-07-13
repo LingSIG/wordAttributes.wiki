@@ -75,7 +75,7 @@ The first option denotes a bundle of features "plural+nominative+animate masculi
 The 'universal' (in a pragmatic sense) repertoire of morphosyntactic features can be seen in the guidelines offered by the Universal Dependencies project.
 
 #### reg
-We argue for the inclusion of a `@reg` attribute to mark-up regularization in corpora with non-standardized spelling (e.g. historical corpora, transcriptions of speech). Of course, there already is the subset of `//choice/reg|orig` for such cases. However, with the usage of `//choice/reg|orig` for the annotation of regularized word forms text annotation might be extended significantly since there may already be further (elaborate) annotation on token level which adds to the annotation with `<choice>`. With `<choice>` these existing annotations will then be even represented twice: once in `<reg>` and once in `<orig>`. Thus texts might be significantly extended due to such (unnecessary) repetitions. The following examples should illustrate this problem:
+We argue for the inclusion of a `@reg` attribute to mark up regularization in corpora with non-standardized spelling (e.g. historical corpora, transcriptions of speech). Of course, there already is the subset of `//choice/reg|orig` for such cases. However, with the usage of `//choice/reg|orig` for the annotation of regularized word forms, text annotation might be extended significantly since there may already be further (elaborate) annotation on token level which adds to the annotation with `<choice>`. If the `<choice>` machinery is applied, these existing annotations will end up being represented twice: once in `<reg>` and once in `<orig>`. Thus texts might be significantly extended due to such unnecessary repetition, which may also negatively affect the sustainability of the resource. The following examples illustrate this problem:
 
 ***
 
@@ -104,7 +104,7 @@ Image 1: [`<w>` with subelements](http://www.deutschestextarchiv.de/marperger_co
 
 _Example 2: Word syllabification and hyphenation at the end of a page_
 
-In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). `<choice>` would mean even extending this by repetition. 
+In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). `<choice>` would mean extending this by repetition. 
 
 ```xml
 <w>Flecken</w> <w>oder</w> <w>Dorff</w> 
@@ -200,7 +200,7 @@ Next, the question would be where to place the results of further analysis, such
 Summing up, aside from resigning from the proposed homogeneity of feature names and feature values that we focused on in the previous section, `@ana` _could_ be made to work for the indicated purpose in a project that would (i) clearly narrow its semantics (as we can see in ch. 17, `@ana` is used for many purposes, including various kinds of literary analysis) and that would (ii) adjust its analysis tools to not resolve the links but rather to pre-parse them by cutting off the leading '#' and treat the rest as atomic values. But this shows exactly how and where our suggestion is superior: first of all, the above scenario works only for corpora that have been designed for (sparse) linguistic markup from the beginning: the attribute `@ana` is not used for literary analysis there, and processing/analysis tools must be sensitive to the internal make-up of its value. This alone excludes legacy literary corpora and off-the-shelf linguistic tools. 
 
 ### Potential deployment strategies
-Minimally, we expect that the only impact visible in the schema will be four new attributes usable for the `<w>` and `<pc>` elements. Because these attributes are (together with `@lemma` and `lemmaRef`) gathered into a separate class, however, they will be available to ODD designers for inclusion into other elements. So, for example, people who plan to base their tokenization on the `<seg>` element, will be able to add it to `att.linguistic`.
+Minimally, we expect that the only impact visible in the schema will be four new attributes usable for the `<w>` and `<pc>` elements. However, because these attributes are now (together with `@lemma` and `lemmaRef`) gathered into a separate class, they will be available to ODD designers for inclusion into other elements. So, for example, people who plan to base their tokenization on the `<seg>` element, will be able to add it to `att.linguistic`.
 
 This is not to say that we have something against adding `<seg>` to this class from the start -- in fact, we would be quite happy to see that happen, at least in the official customization for "Corpora" (available through Roma). But a minimalistic approach sketched above is already a vast improvement on the current state of affairs and opens up a very simple path of further customization.
 
@@ -232,7 +232,7 @@ The next fragment comes from "[A most notable and worthy example of an vngratiou
 </l>
 ```
 
-An example from 18th century German prose is taken from [Blumenbach, Johann Friedrich: Zwo Abhandlungen über die Nutritionskraft. St. Petersburg, 1789](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/blumenbach_nutritionskraft_1789.TEI-P5.wordAtts.xml); see also the respective page in: [Deutsches Textarchiv](http://www.deutschestextarchiv.de/blumenbach_nutritionskraft_1789/12). (Note that the `@join` attribute was added to the original data here.)
+The following example comes from 18th century German prose, taken from [Blumenbach, Johann Friedrich: Zwo Abhandlungen über die Nutritionskraft. St. Petersburg, 1789](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/blumenbach_nutritionskraft_1789.TEI-P5.wordAtts.xml); see also the respective page in: [Deutsches Textarchiv](http://www.deutschestextarchiv.de/blumenbach_nutritionskraft_1789/12). (Note that the `@join` attribute was added to the original data here.)
 
 ```xml
 <p>
@@ -256,7 +256,7 @@ An example from 18th century German prose is taken from [Blumenbach, Johann Frie
 </p>
 ```
 
-An example from 17th century German prose is the following, taken from [Friderici, Daniel: Musica Figuralis, Oder Newe Klärliche Richtige/ vnd vorstentliche vnterweisung/ Der SingeKunst. Rostock, 1619](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/friderici_musica_1619.TEI-P5.wordAtts.xml); see also the corresponding page in [Deutsches Textarchiv](http://www.deutschestextarchiv.de/friderici_musica_1619/3).
+The following is an example from 17th century German prose, taken from [Friderici, Daniel: Musica Figuralis, Oder Newe Klärliche Richtige/ vnd vorstentliche vnterweisung/ Der SingeKunst. Rostock, 1619](http://kaskade.dwds.de/~haaf/dtaFsWordAtts/friderici_musica_1619.TEI-P5.wordAtts.xml); see also the corresponding page in [Deutsches Textarchiv](http://www.deutschestextarchiv.de/friderici_musica_1619/3).
 
 ```xml
 <p>
