@@ -75,11 +75,29 @@ The first option denotes a bundle of features "plural+nominative+animate masculi
 The 'universal' (in a pragmatic sense) repertoire of morphosyntactic features can be seen in the guidelines offered by the Universal Dependencies project.
 
 #### `@reg`
-We argue for the inclusion of a `@reg` attribute to mark up regularization in corpora with non-standardized spelling (e.g. historical corpora, transcriptions of speech). Of course, there already is the subset of `//choice/reg|orig` for such cases. However, with the usage of `//choice/reg|orig` for the annotation of regularized word forms, text annotation might be extended significantly since there may already be further (elaborate) annotation on token level which adds to the annotation with `<choice>`. If the `<choice>` machinery is applied, these existing annotations will end up being represented twice: once in `<reg>` and once in `<orig>`. Thus texts might be significantly extended due to such unnecessary repetition, which may also negatively affect the sustainability of the resource. The following examples illustrate this problem:
+We argue for the inclusion of a `@reg` attribute to mark up regularization in corpora with non-standardized spelling (e.g. historical corpora, transcriptions of speech). The following examples illustrate the proposed tagging:
+
+```xml
+<w reg="freiwillig">freywillig</w>
+<pc reg="," join="left">/</pc>
+<w reg="unbedrängt">vnbedraͤngt</w>
+<w reg="und">vnd</w>
+<w reg="unverhindert">vnuerhindert</w>
+```
+Source: [Aviso. Relation oder Zeitung. Wolfenbüttel, 1609. In: Deutsches Textarchiv.](http://www.deutschestextarchiv.de/anonym_aviso_1609/258)
+
+```xml
+<w reg="unvermutete">vnuermuthete</w>
+<w reg="Freundschaft">Freundſchafft </w>
+<w reg="angeboten">angebotten</w>
+```
+Source: [Gottfried, Newe Welt Vnd Americanische Historien. Frankfurt/M., 1631. In: Deutsches Textarchiv.](http://www.deutschestextarchiv.de/gottfried_historia_1631/576)
+
+Of course, there already is the subset of `//choice/reg|orig` for such cases. However, with the usage of `//choice/reg|orig` for the annotation of regularized word forms, text annotation might be extended significantly since there may already be further (elaborate) annotation on token level which adds to the annotation with `<choice>`. If the `<choice>` machinery is applied, these existing annotations will end up being represented twice: once in `<reg>` and once in `<orig>`. Thus texts might be significantly extended due to such unnecessary repetition, which may also negatively affect the sustainability of the resource. The following examples illustrate this problem:
 
 ***
 
-_Example 1: tagging of highlighting within a word (here: switch from Fraktur to Antiqua typeface):_
+_Example: Tagging of highlighting within a word (here: switch from Fraktur to Antiqua typeface):_
 
 ```xml
 <!-- tagging with //choice -->
@@ -98,11 +116,11 @@ _Example 1: tagging of highlighting within a word (here: switch from Fraktur to 
 </w>
 ```
 
-Image 1: [`<w>` with subelements](http://www.deutschestextarchiv.de/marperger_correspondent_1717/655)
+Source: [Marperger, Der allzeit-fertige Handels-Correspondent. Hamburg, 1717, facs. 655. In: Deutsches Textarchiv.](http://www.deutschestextarchiv.de/marperger_correspondent_1717/655)
 
 ***
 
-_Example 2: Word syllabification and hyphenation at the end of a page_
+_Example: Word syllabification and hyphenation at the end of a page_
 
 In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). `<choice>` would mean extending this by repetition. The alternative is a single attribute doing the necessary work -- compare what would have to become of the example below if the `//choice/reg|orig` machinery were to be employed, with the following substitution in the second line: `<w reg="desselbigen">deſ-<lb/>`.
 
@@ -119,9 +137,7 @@ In cases of word syllabification and hyphenation at the end of a page, comparabl
 ſelbigen</w> 
 <w>Landes</w>
 ```
-Image 2.1: [`<w>` at page break &#x2013; part A](http://www.deutschestextarchiv.de/marperger_correspondent_1717/671)
-
-Image 2.2: [`<w>` at page break &#x2013; part B](http://www.deutschestextarchiv.de/marperger_correspondent_1717/672)
+Source: Marperger, Der allzeit-fertige Handels-Correspondent. Hamburg, 1717. In: Deutsches Textarchiv. [part 1: facs. 671](http://www.deutschestextarchiv.de/marperger_correspondent_1717/671), [part 2: facs. 672.](http://www.deutschestextarchiv.de/marperger_correspondent_1717/672)
 
 ***
 
