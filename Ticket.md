@@ -147,8 +147,9 @@ Our proposal is to offer `@reg` as well and let the users decide, whether they w
 
 **To do**
 Potential strategies for handling https://github.com/LingSIG/wordAttributes/issues/4
-1. change of POS: by a general convention stated in the `projectDesc` (or `encodingDesc`?); default: POS concerns the data `@reg` (?)
+1. change of POS: by a general convention stated in the `projectDesc` (or `encodingDesc`?); default: POS concerns the data in `@reg` (?) (but see below for a counterargument)
 1. many-to-one regularization -- we are looking here for a trick that wouldn't be extremely ugly. One relatively ugly solution is to use "->" and "<-" values in the `@reg`, which would basically say "I am regularized together with the word(s) to the right/left of me". Part of the price of the compromise, we could say. Or we could also say that in such cases, `@reg` should not be used in favour of `<choice>`, but there is the danger of not discovering this problem before the encoding begins.
+1. one-to-many regularization could result in a serious trouble for cases, which make the assumption stated above in item 1.: if POS concerns the data in `@reg`, and if the data in `@reg` turns out to be several words, how do we handle POS? (answer: we can't. which might suggest that the only possible principle for our data is that POS information always applies to the data inside the `<w>`)
 
 #### `@join`
 Consider a version of an example used in Chapter 17: "What did you make up?" (unlike the Guidelines, we retain the punctuation).
