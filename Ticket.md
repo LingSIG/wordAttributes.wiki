@@ -145,6 +145,11 @@ When using `<choice>` one would always have to include the additional text parts
 
 Our proposal is to offer `@reg` as well and let the users decide, whether they want to use `@reg` oder `//choice/reg`. After all, the key issue to bear in mind here is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box. In historical corpora, regularization is a very frequent matter which may be applied not only to words but also to punctuation characters.
 
+**To do**
+Potential strategies for handling https://github.com/LingSIG/wordAttributes/issues/4
+1. change of POS: by a general convention stated in the `projectDesc` (or `encodingDesc`?); default: POS concerns the data `@reg` (?)
+1. many-to-one regularization -- we are looking here for a trick that wouldn't be extremely ugly. One relatively ugly solution is to use "->" and "<-" values in the `@reg`, which would basically say "I am regularized together with the word(s) to the right/left of me". Part of the price of the compromise, we could say. Or we could also say that in such cases, `@reg` should not be used in favour of `<choice>`, but there is the danger of not discovering this problem before the encoding begins.
+
 #### `@join`
 Consider a version of an example used in Chapter 17: "What did you make up?" (unlike the Guidelines, we retain the punctuation).
 ```xml
