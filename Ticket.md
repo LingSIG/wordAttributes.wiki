@@ -130,9 +130,9 @@ In cases of word syllabification and hyphenation at the end of a page, comparabl
   <fw place="bottom" type="catch">ſelbi-</fw>
   <pb facs="#f0672" n="656"/>
   <fw place="top" type="header">
-    <hi rendition="#b"><w>Von</w> <w>der</w></hi>
-    <w><hi rendition="#aq #i">Præſtan</hi><hi rendition="#b">tz</hi></w>   
-    <hi rendition="#b"><w>und</w> <w>Vortreflichkeit</w></hi>
+    <hi rendition="#b">Von der</hi>
+    <hi rendition="#aq #i">Præſtan</hi><hi rendition="#b">tz</hi>
+    <hi rendition="#b">und Vortreflichkeit</hi>
   </fw><lb/>
 ſelbigen</w> 
 <w>Landes</w>
@@ -141,6 +141,24 @@ Source: Marperger, Der allzeit-fertige Handels-Correspondent. Hamburg, 1717. In:
 
 ***
 
+_Example: Word syllabification and hyphenation combined with marginal notes_
+
+Furthermore, consider cases of word syllabification and hyphenation at the end of a line which is followed by a marginal note. Here, the lexical material of the marginal note would be subject to linguistic analysis, as well, thus resulting in several ```//choice/reg|orig``` elements included in the containing ```reg``` and ```orig``` elements, this way even worsening the repetition.
+
+```xml
+<w>eigen-</w>
+  <note place="right">
+    <w>Drey</w>
+    <w>Ei-<lb/>genſchaff-<lb/>ten</w>
+    <w>der</w><lb/>
+    <w>Seelen</w><lb/>
+    <w>einge-<lb/>pflantzet.</w>
+  </note><lb/>
+ſchafften</w>
+```
+Source: [Arndt: Von wahrem Christenthumb. Vol. 1. Magdeburg, 1610. In: Deutsches Textarchiv](http://www.deutschestextarchiv.de/arndt_christentum01_1610/93)
+
+***
 When using `<choice>` one would always have to include the additional text parts twice in the transcription (once in `<orig>` and once in `<reg>`; and there are further tokens in the running titles as well …). Or one would have to try and find a workaround (maybe close and re-open `<choice>` and link the `<choice>`s, `<orig>`s and `<reg>`s with `@xml:id/@prev/@next` or the like).
 
 Our proposal is to offer `@reg` as well and let the users decide, whether they want to use `@reg` oder `//choice/reg`. After all, the key issue to bear in mind here is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box. In historical corpora, regularization is a very frequent matter which may be applied not only to words but also to punctuation characters.
