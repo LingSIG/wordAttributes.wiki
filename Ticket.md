@@ -75,7 +75,11 @@ The first option denotes a bundle of features "plural+nominative+animate masculi
 The 'universal' (in a pragmatic sense) repertoire of morphosyntactic features can be seen in the guidelines offered by the Universal Dependencies project.
 
 #### `@reg`
-We argue for the inclusion of a `@reg` attribute to mark up regularization in corpora with non-standardized spelling (e.g. historical corpora, transcriptions of speech). The following examples illustrate the proposed tagging:
+Our argument for introducing `@reg` as an attribute of `<w>` rests on the following assumptions and observations:
+* `@reg` greatly simplifies the encoding of some historical corpora -- it is not a theoretical wonder and cure-all, it is just an attested convenience
+* it is attested in large datasets (e.g., EEBO/TCP, DTA -- examples follow), and we believe that it would constitute (a) a "political" advantage for the TEI to codify the usage of this attribute (in the sense of embracing a greater number of resources out-of-the-box), and that (b) codifying its usage would be of theoretical benefit for encoders, because of the several non-obvious decisions that must be made when deciding on using regularization and because of some fringe phenomena that should receive a clear interpretation -- these issues should ideally be highlighted and documented in the Guidelines, rather than subject to ad-hoc decisions.
+
+The `@reg` attribute (or its equivalents in non-TEI namespaces) can be used to mark up regularization in corpora with non-standardized spelling (historical corpora, literary corpora of historical texts, etc.). The following examples illustrate:
 
 ```xml
 <w reg="freiwillig">freywillig</w>
@@ -93,11 +97,11 @@ Source: [Aviso. Relation oder Zeitung. Wolfenbüttel, 1609. In: Deutsches Textar
 ```
 Source: [Gottfried, Newe Welt Vnd Americanische Historien. Frankfurt/M., 1631. In: Deutsches Textarchiv.](http://www.deutschestextarchiv.de/gottfried_historia_1631/576)
 
-Of course, there already is the subset of `//choice/reg|orig` for such cases. However, with the usage of `//choice/reg|orig` for the annotation of regularized word forms, text annotation might be extended significantly since there may already be further (elaborate) annotation on token level which adds to the annotation with `<choice>`. If the `<choice>` machinery is applied, these existing annotations will end up being represented twice: once in `<reg>` and once in `<orig>`. Thus texts might be significantly extended due to such unnecessary repetition, which may also negatively affect the sustainability of the resource. The following examples illustrate this problem:
+The TEI has at its disposal the powerful mechanism of `//choice/reg|orig` for such cases. However, with the usage of `//choice/reg|orig` for the annotation of regularized word forms, text annotation in specialized corpora may need to be extended significantly since there may already exist further (elaborate) annotation on or below the token level, which gets automatically multiplied with the use of <choice>`. If the `<choice>` machinery is applied, these existing annotations will end up being represented twice: once in `<reg>` and once in `<orig>`. Thus texts might be significantly extended due to such unnecessary repetition, which may also negatively affect the sustainability of the resource. The following examples illustrate this problem:
 
 ***
 
-_Example: Tagging of highlighting within a word (here: switch from Fraktur to Antiqua typeface):_
+_Example: Tagging of highlighting within a word (here: typeface switch from Fraktur to Antiqua):_
 
 ```xml
 <!-- tagging with //choice -->
@@ -122,7 +126,7 @@ Source: [Marperger, Der allzeit-fertige Handels-Correspondent. Hamburg, 1717, fa
 
 _Example: Word syllabification and hyphenation at the end of a page_
 
-In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). `<choice>` would mean extending this by repetition. The alternative is a single attribute doing the necessary work -- compare what would have to become of the example below if the `//choice/reg|orig` machinery were to be employed, with the following substitution in the second line: `<w reg="desselbigen">deſ-<lb/>`.
+In cases of word syllabification and hyphenation at the end of a page, comparably large amounts of text material have to be included in the `<w>` element (like running titles, catchwords, pagebreaks). The use of the `<choice>` mechanism would mean extending this by repetition. The alternative is a single attribute doing the necessary work -- compare what would have to become of the example below if the `//choice/reg|orig` machinery were to be employed, against using just the following substitution in the second line: `<w reg="desselbigen">deſ-<lb/>`.
 
 ```xml
 <w>Flecken</w> <w>oder</w> <w>Dorff</w> 
@@ -143,10 +147,10 @@ Source: Marperger, Der allzeit-fertige Handels-Correspondent. Hamburg, 1717. In:
 
 _Example: Word syllabification and hyphenation combined with marginal notes_
 
-Furthermore, consider cases of word syllabification and hyphenation at the end of a line which is followed by a marginal note. Here, the lexical material of the marginal note would be subject to linguistic analysis, as well, thus resulting in several ```//choice/reg|orig``` elements included in the containing ```reg``` and ```orig``` elements, this way even worsening the repetition.
+Furthermore, consider cases of word syllabification and hyphenation at the end of a line which is followed by a marginal note. Here, the lexical material of the marginal note would be subject to linguistic analysis as well, thus resulting in several nested ```//choice/reg|orig``` elements, increasing the redundancy and the curation effort.
 
 ```xml
-<w>eigen-</w>
+<w>eigen-
   <note place="right">
     <w>Drey</w>
     <w>Ei-<lb/>genſchaff-<lb/>ten</w>
@@ -159,15 +163,12 @@ Furthermore, consider cases of word syllabification and hyphenation at the end o
 Source: [Arndt: Von wahrem Christenthumb. Vol. 1. Magdeburg, 1610. In: Deutsches Textarchiv](http://www.deutschestextarchiv.de/arndt_christentum01_1610/93)
 
 ***
-When using `<choice>` one would always have to include the additional text parts twice in the transcription (once in `<orig>` and once in `<reg>`; and there are further tokens in the running titles as well …). Or one would have to try and find a workaround (maybe close and re-open `<choice>` and link the `<choice>`s, `<orig>`s and `<reg>`s with `@xml:id/@prev/@next` or the like).
 
-Our proposal is to offer `@reg` as well and let the users decide, whether they want to use `@reg` oder `//choice/reg`. After all, the key issue to bear in mind here is: we are looking for an encoding compromise that will allow numerous language encoding projects to embrace TEI nearly out-of-the-box. In historical corpora, regularization is a very frequent matter which may be applied not only to words but also to punctuation characters.
+Using `<choice>` one would always have to include the additional text parts twice in the transcription (once in `<orig>` and once in `<reg>`) or to shift the complexity elsewhere (without necessarily diminishing it). In the cases presented here and similar, `@reg` constitutes a very reasonable compromise. We wish to stress that we are not claiming that this approach is more powerful than `<choice>`. Quite on the contrary, it is not -- and for cases in which being "more powerful" actually begins to be a burden on the encoder and the curator, we propose `@reg`. Once again, we are looking for an encoding compromise that will allow numerous encoding projects to embrace TEI nearly out-of-the-box. 
 
-**To do**
-Potential strategies for handling https://github.com/LingSIG/wordAttributes/issues/4
-1. change of POS: by a general convention stated in the `projectDesc` (or `encodingDesc`?); default: POS concerns the data in `@reg` (?) (but see below for a counterargument)
-1. many-to-one regularization -- we are looking here for a trick that wouldn't be extremely ugly. One relatively ugly solution is to use "->" and "<-" values in the `@reg`, which would basically say "I am regularized together with the word(s) to the right/left of me". Part of the price of the compromise, we could say. Or we could also say that in such cases, `@reg` should not be used in favour of `<choice>`, but there is the danger of not discovering this problem before the encoding begins.
-1. one-to-many regularization could result in a serious trouble for cases, which make the assumption stated above in item 1.: if POS concerns the data in `@reg`, and if the data in `@reg` turns out to be several words, how do we handle POS? (answer: we can't. which might suggest that the only possible principle for our data is that POS information always applies to the data inside the `<w>`)
+At this point we also note that, in historical corpora, regularization may also apply to punctuation characters.
+
+
 
 #### `@join`
 Consider a version of an example used in Chapter 17: "What did you make up?" (unlike the Guidelines, we retain the punctuation).
