@@ -250,6 +250,8 @@ Minimally, we expect that the only impact visible in the schema will be four new
 
 Adoption of this ticket, in whole or in part, should be reflected in the text of the Guidelines, and the present pull request suggests minimal changes to this effect. If the ticket is accepted, we will be happy to supply a proposal for thorough modifications in the "Simple Analytic Mechanisms", preferably in a separate pull request, in case these changes become a subject of extended debate.
 
+The ISO MAF specification envisions one more value for `@join`, namely "overlap". In order to preserve full compatibility with ISO MAF, we suggest keeping all the values.
+
 ### Illustration
 The fragment below comes from "[His Majesties declaration: to all his loving subjects, of the causes which moved him to dissolve the last Parliament. Published by His Majesties speciall command](https://github.com/martinmueller39/English-Civil-War/blob/master/A22/A22757.xml)", part of TCP Phase I, 1640-1660 texts, published on GitHub by Martin Mueller in the English-Civil-War repository, with some enhancement in the form of the `@join` attribute:
 ```xml
