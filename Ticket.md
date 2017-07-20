@@ -8,11 +8,11 @@ The text below will be posted as an Issue (a feature request) to the TEI tracker
 
 ### Context and motivation
 
-The topic of the perceived inadequacy of the vanilla TEI recommendations (including the "Corpus" extension available from Roma) for building technologically effective, rather than merely theoretically "nice", linguistic resources has stirred some of the TEI community for years, essentially ever since the massively successful fork of the early TEI called [CES](http://www.tei-c.org/Activities/Projects/co02.xml) (Corpus Encoding Standard). (X)CES and its variants have dominated the scene of light-weight language resources for years, gathering a large group of followers and producing an immense (for that time) amount of linguistic encoding.
+The topic of the perceived inadequacy of the vanilla TEI recommendations (including the "Corpus" extension available from Roma) for building technologically effective, rather than merely theoretically "nice" linguistic resources has stirred some of the TEI community for years, essentially ever since the massively successful fork of the early TEI called [CES](http://www.tei-c.org/Activities/Projects/co02.xml) (Corpus Encoding Standard). (X)CES and its variants have dominated the scene of light-weight language resources for years, gathering a large group of followers and producing an immense (for that time) amount of linguistic encoding.
 
-Today, the TEI has a chance to claim a large part of the language resource market and to present an attractive offer not only to linguists as such, but also to philologists and text technologists who appreciate the added value that comes from enriching the existing structural markup with linguistic information. Especially in resources that already use the `<w>` element, enrichment with part-of-speech information in addition to lemma identification drastically expands search options, options for sorting the results or for investigating author-specific traits. Being able to provide local information on regularized forms affects search and display, and makes the system far more user-friendly and useful.
+Today, the TEI has a chance to claim a large part of the language resource market and to present an attractive offer not only to linguists as such, but also to philologists and text technologists who appreciate the added value that comes from enriching the existing structural markup with linguistic information. Especially in resources that already use the `<w>` element, enrichment with part-of-speech and morphosyntactic information in addition to lemma identification drastically expands search options, options for sorting the results, or for investigating author-specific traits. Being able to provide local information on regularized forms affects search and display, and makes the system far more user-friendly and useful.
 
-Efforts targeting the enhancement of TEI markup for lexical resources as well as for constructing structurally robust linguistic annotation are the topics of other projects that the LingSIG is involved in. In this very ticket, we concentrate on the minimal extensions to the attribute repertoire of `<w>`, aiming at a compromise between the needs of modern-day language technology and the tendency to keep extensions to the mainstream TEI in check.
+Efforts targeting the enhancement of TEI markup for lexical resources as well as for constructing structurally robust multi-layer linguistic annotation are the topics of other projects that the LingSIG is involved in. In this very ticket, we concentrate on minimal extensions to the attribute repertoire of `<w>`, aiming at a compromise between the needs of modern-day language technology and the tendency to keep extensions to the mainstream TEI in check.
 
 ### Description of the proposed additions
 We propose an attribute class that `<w>` and `<pc>` by default should, and other token-level elements can, be added to in order to facilitate the addition of linguistic information. In this way, this proposal addresses both the future uses (extending the TEI offer towards corpus linguists) as well as the existing resources (enriching the existing markup with basic linguistic annotation).
@@ -21,7 +21,7 @@ The proposed class, att.linguistic, contains first of all two linguistic attribu
 
 * `@pos` (for part-of-speech)
 * `@msd` (for morphosyntactic description)
-* `@reg` (for the normalized form in e.g. historical corpora)
+* `@reg` (for the regularized form in e.g. historical corpora)
 * `@join` to signal the absence of whitespace next to the element -- this is meant for all non-mixed-content contexts where the whitespace information is not conveyed by the actual presence of whitespace characters
 
 #### `@pos` and `@msd`
