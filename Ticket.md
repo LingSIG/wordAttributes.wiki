@@ -75,6 +75,8 @@ The first option denotes a bundle of features "plural+nominative+animate masculi
 The 'universal' (in a pragmatic sense) repertoire of morphosyntactic features can be seen in the guidelines offered by the Universal Dependencies project.
 
 #### `@reg`
+In historical corpora, regularization is a very frequent matter which may be applied not only to words but also to punctuation characters.
+
 Our argument for introducing `@reg` as an attribute of `<w>` rests on the following assumptions and observations:
 * `@reg` greatly simplifies the encoding of some historical corpora -- it is not a theoretical wonder and cure-all, it is just an attested convenience
 * it is attested in large datasets (e.g., EEBO/TCP, DTA -- examples follow), and we believe that it would constitute (a) a "political" advantage for the TEI to codify the usage of this attribute (in the sense of embracing a greater number of resources out-of-the-box), and that (b) codifying its usage would be of theoretical benefit for encoders, because of the several non-obvious decisions that must be made when deciding on using regularization and because of some fringe phenomena that should receive a clear interpretation -- these issues should ideally be highlighted and documented in the Guidelines, rather than subject to ad-hoc decisions.
