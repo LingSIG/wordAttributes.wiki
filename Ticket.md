@@ -100,7 +100,7 @@ Source: [Aviso. Relation oder Zeitung. Wolfenbüttel, 1609. In: Deutsches Textar
 
 ```xml
 <w reg="unvermutete">vnuermuthete</w>
-<w reg="Freundschaft">Freundſchafft </w>
+<w reg="Freundschaft">Freundſchafft</w>
 <w reg="angeboten">angebotten</w>
 ```
 Source: [Gottfried, Newe Welt Vnd Americanische Historien. Frankfurt/M., 1631. In: Deutsches Textarchiv.](http://www.deutschestextarchiv.de/gottfried_historia_1631/576)
